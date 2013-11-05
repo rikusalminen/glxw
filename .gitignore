@@ -1,3 +1,4 @@
+.DS_Store
 include/EGL
 include/GL
 include/GLES2
