@@ -47,6 +47,8 @@ add_custom_command(
 
 add_library(glxw STATIC ${CMAKE_CURRENT_BINARY_DIR}/src/glxw.c)
 
+install(TARGETS glxw ARCHIVE DESTINATION lib)
+
 # GLX
 find_path(GLX_INCLUDE_DIR GL/glx.h)
 mark_as_advanced(GLX_INCLUDE_DIR)
@@ -81,6 +83,8 @@ if(GLX_INCLUDE_DIR)
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 
     add_library(glxw_glx STATIC ${CMAKE_CURRENT_BINARY_DIR}/src/glxw_glx.c)
+
+    install(TARGETS glxw_glx ARCHIVE DESTINATION lib)
 endif()
 
 # WGL
@@ -115,6 +119,8 @@ if(WIN32)
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 
     add_library(glxw_wgl STATIC ${CMAKE_CURRENT_BINARY_DIR}/src/glxw_wgl.c)
+
+    install(TARGETS glxw_wgl ARCHIVE DESTINATION lib)
 endif()
 
 # KHR
@@ -182,6 +188,8 @@ add_custom_command(
 
 add_library(glxw_egl STATIC ${CMAKE_CURRENT_BINARY_DIR}/src/glxw_egl.c)
 
+install(TARGETS glxw_egl ARCHIVE DESTINATION lib)
+
 # GLES2
 add_custom_command(
     OUTPUT
@@ -218,3 +226,7 @@ add_custom_command(
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 
 add_library(glxw_es2 STATIC ${CMAKE_CURRENT_BINARY_DIR}/src/glxw_es2.c)
+
+install(TARGETS glxw_es2 ARCHIVE DESTINATION lib)
+
+install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include/ DESTINATION include)
